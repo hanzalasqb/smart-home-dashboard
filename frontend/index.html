@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Home IoT Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">⌂</div>
+      <div>
+        <h2>SmartHome</h2>
+        <p>ESP32 IoT System</p>
+      </div>
+    </div>
+
+    <nav>
+      <a class="active" href="#">Dashboard</a>
+      <a href="#controls">Controls</a>
+      <a href="#security">Security</a>
+      <a href="#logs">Logs</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Smart Home Dashboard</h1>
+        <p>Control your home appliances, door lock, and security using ESP32.</p>
+      </div>
+      <div class="connection">
+        <span id="serverDot" class="dot"></span>
+        <div>
+          <strong id="serverStatus">Checking...</strong>
+          <small id="lastUpdate">Last update: --</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>Welcome, Hanzala 👋</h2>
+        <p>Your ESP32 based smart home system is ready for monitoring and control.</p>
+      </div>
+      <button onclick="refreshAll()">Refresh Data</button>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <span class="card-icon">🌡️</span>
+        <p>Temperature</p>
+        <h3><span id="temp">0</span> °C</h3>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">💧</span>
+        <p>Humidity</p>
+        <h3><span id="hum">0</span> %</h3>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🚶</span>
+        <p>Motion</p>
+        <h3 id="motion">No Motion</h3>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🔐</span>
+        <p>Door</p>
+        <h3 id="door">Locked</h3>
+      </div>
+    </section>
+
+    <section id="controls" class="panel-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Device Controls</h2>
+          <p>Control relay, fan, and servo door lock.</p>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <h3>Light / Relay</h3>
+            <p id="lightText">Status: OFF</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn on" onclick="controlDevice({ light: true })">ON</button>
+            <button class="btn off" onclick="controlDevice({ light: false })">OFF</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <h3>Fan</h3>
+            <p id="fanText">Status: OFF</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn on" onclick="controlDevice({ fan: true })">ON</button>
+            <button class="btn off" onclick="controlDevice({ fan: false })">OFF</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <h3>Smart Door Lock</h3>
+            <p id="doorText">Status: Locked</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn unlock" onclick="controlDevice({ door: 'unlocked' })">Unlock</button>
+            <button class="btn lock" onclick="controlDevice({ door: 'locked' })">Lock</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="security" class="panel">
+        <div class="panel-head">
+          <h2>Security Mode</h2>
+          <p>PIR sensor motion detection alert mode.</p>
+        </div>
+
+        <div class="security-box">
+          <div class="shield">🛡️</div>
+          <h3 id="securityText">Security: ON</h3>
+          <p>When security is ON, motion detection can trigger alert and red LED.</p>
+          <button class="big-btn" onclick="toggleSecurity()">Toggle Security</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="logs" class="panel logs-panel">
+      <div class="panel-head">
+        <h2>Recent Activity Logs</h2>
+        <p>Latest sensor readings and dashboard commands.</p>
+      </div>
+      <div id="logsList" class="logs-list">
+        <p>No logs yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
